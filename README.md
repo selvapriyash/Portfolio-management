@@ -2,6 +2,21 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.6.
 
+
+# Portfolio Management Angular Project
+
+This is a **standalone Angular 17 project** for Portfolio Management.  
+It uses **mock services** to simulate backend APIs.
+
+---
+
+## Features
+
+- **Dashboard:** Shows total holdings and list of investments.
+- **Add Investment:** Form to add new investments (with validation).
+- **Mock API:** Uses Angular HttpInterceptor to return fake data.
+- **Responsive & Colorful UI:** Styled with SCSS.
+
 ## Development server
 
 To start a local development server, run:
@@ -54,6 +69,8 @@ ng e2e
 
 Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
 
-## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+---
+
+

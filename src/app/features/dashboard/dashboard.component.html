@@ -1,0 +1,15 @@
+
+<div class="container">
+    <h2>Portfolio Dashboard</h2>
+    <a (click)="addInvestment()">Add Investment</a>
+<section class="cards">
+      <div class="card">Total holdings: {{ totalHoldings | currencyFormat }}</div>
+      <div class="card">Assets: {{ investments.length }}</div>
+    </section>
+
+<ul>
+      <li *ngFor="let inv of investments">
+        {{inv.name}} - {{inv.quantity}} @ {{inv.purchasePrice | currencyFormat}}
+      </li>
+    </ul>
+  </div>

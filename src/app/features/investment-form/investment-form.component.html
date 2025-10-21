@@ -1,0 +1,47 @@
+<div class="container">
+  <h2 >Add Investment </h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label>
+      Asset Type
+      <select formControlName="assetType">
+        <option value="STOCK">Stock</option>
+        <option value="BOND">Bond</option>
+        <option value="MUTUAL_FUND">Mutual Fund</option>
+        <option value="CRYPTO">Crypto</option>
+        <option value="CASH">Cash</option>
+      </select>
+    </label>
+
+    <label>
+      Name
+      <input formControlName="name" appAutoFocus />
+      <div *ngIf="form.controls.name.invalid && form.controls.name.touched">Name is required</div>
+    </label>
+
+    <label>
+      Quantity
+      <input type="number" formControlName="quantity" />
+      <div *ngIf="form.controls.quantity.errors?.min">Quantity must be > 0</div>
+    </label>
+
+    <label>
+      Purchase Price
+      <input type="number" formControlName="purchasePrice" />
+    </label>
+
+    <label>
+      Purchase Date
+      <input type="date" formControlName="purchaseDate" />
+    </label>
+
+    <button type="submit" [disabled]="form.invalid">Review</button>
+  </form>
+
+  <div *ngIf="reviewVisible" class="review">
+    <h3>Review</h3>
+    <pre>{{ form.value | json }}</pre>
+    <button  class="review" (click)="confirm()">Confirm & Add</button>
+    <button  class="review" (click)="cancel()">Cancel</button>
+  </div>
+</div>

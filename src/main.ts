@@ -1,6 +1,18 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { AppComponent } from './app/app.component';
+import { provideRouter } from '@angular/router';
+import { DashboardComponent } from './app/features/dashboard/dashboard.component';
+import { InvestmentFormComponent } from './app/features/investment-form/investment-form.component';
+import { PortfolioStoreService } from './app/core/store/portfolio-store.service';
+import { provideHttpClient } from '@angular/common/http';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [
+    provideRouter([
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }, // 👈 default route
+      { path: 'dashboard', component: DashboardComponent },
+      { path: 'investment', component: InvestmentFormComponent }
+    ]),
+    provideHttpClient(),
+  ]
+}).catch(err => console.error(err));

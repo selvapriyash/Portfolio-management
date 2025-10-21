@@ -1,0 +1,15 @@
+
+a {
+    display: inline-block;
+    text-decoration: none;
+    background: #1b3a8a;
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: background 0.3s;
+
+    &:hover {
+      background: #2f52b2;
+    }
+  }
